@@ -55,8 +55,8 @@ This ensures the shaders that are used to render various parts of this toolkit a
 # Features
 
 Controller based features:
-- [[Direct movement|DirectMovement.md]]
-- [[Teleport|Teleport.md]]
-- [[Pickup and throw|PickupAndThrow.md]]
-- [[Pointer and UI|PointerAndUI.md]]
+- [[Direct movement|DirectMovement]]
+- [[Teleport|Teleport]]
+- [[Pickup and throw|PickupAndThrow]]
+- [[Pointer and UI|PointerAndUI]]
 

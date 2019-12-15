@@ -23,6 +23,7 @@ There is a project underway in Godot that will allow us to restructure this repo
 There is no code needed to initialize the add on. 
 
 Every Godot VR project expects the following node tree in order to work:
+
 [[images/arvr_setup.png]]
 
 We do assume here that we have controllers. If you are writing a 3DOF game or experience those are not needed.
@@ -46,9 +47,16 @@ func _ready():
 ```
 
 Finally you should add the `addons/vr-common/misc/VR_Common_Shader_Cache.tscn` subscene as a child of the `ARVRCamera` node:
+
 [[images/arvr_shader_cache.png]]
 
 This ensures the shaders that are used to render various parts of this toolkit are compiled when the game loads.
 
+# Features
 
+Controller based features:
+- [[Direct movement|DirectMovement.md]]
+- [[Teleport|Teleport.md]]
+- [[Pickup and throw|PickupAndThrow.md]]
+- [[Pointer and UI|PointerAndUI.md]]
 

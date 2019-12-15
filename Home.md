@@ -20,5 +20,35 @@ If you're downloading this add on from the asset library make sure to only add t
 There is a project underway in Godot that will allow us to restructure this repository so the add on subfolder is the root of this repository which will allow you to submodule the add on.
 
 # Setup
-to be continued...
+There is no code needed to initialize the add on. 
+
+Every Godot VR project expects the following node tree in order to work:
+[[images/arvr_setup.png]]
+
+We do assume here that we have controllers. If you are writing a 3DOF game or experience those are not needed.
+
+Many of the VR plugins will have scenes that configure this for you but often with platform specific logic embedded. If you're creating a headset agnostic game setting this up yourself is advised.
+
+You will also need to add some code to initialise the VR plugin. See the instructions for each plugins but it will follow this form:
+```
+func _ready():
+	var interface = ARVRServer.find_interface("name of the plugin")
+	if interface:
+		if interface.initialize():
+			# turn the main viewport into an ARVR viewport:
+			get_viewport().arvr = true
+
+			# turn off v-sync
+			OS.vsync_enabled = false
+
+			# put our physics in sync with our expected frame rate:
+			Engine.target_fps = 90
+```
+
+Finally you should add the `addons/vr-common/misc/VR_Common_Shader_Cache.tscn` subscene as a child of the `ARVRCamera` node:
+[[images/arvr_shader_cache.png]]
+
+This ensures the shaders that are used to render various parts of this toolkit are compiled when the game loads.
+
+
 

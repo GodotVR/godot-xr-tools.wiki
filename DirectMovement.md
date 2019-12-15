@@ -37,11 +37,16 @@ The functionality works out of the box but can be further configured.
 
 # Configuration
 
-To be continued...
-
-
-
-
-
-
-
+| Property      | Description                                                     |
+| ------------- | --------------------------------------------------------------- |
+| Enabled       | When ticked the movement function is enabled                    |
+| Camera        | This identifies the ARVRCamera with which to align our movement |
+| Player Radius | Sets the radius of the player collision shape that is used      |
+| Turn Delay    | Seconds between the player turning                              |
+| Turn Angle    | Turn angle we turn each turn step                               |
+| Max Speed     | The maximum speed at which we can move, note that this is never reached depending on the drag factor |
+| Drag Factor   | Factor by which we slow down by simulating drag |
+| Move Type     | Defines whether left/right results in rotation or strafe        |
+| Can Fly       | When ticked we can fly                                          |
+| Fly Move Button id | When this controller button is pressed and we're in fly mode, we move in the direction we're looking |
+| Fly Activate Button Id | When this button is pressed and `Can Fly` is true we turn on fly mode, when pressed again its turned off |

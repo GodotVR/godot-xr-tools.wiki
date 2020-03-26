@@ -43,7 +43,7 @@ func _ready():
 			OS.vsync_enabled = false
 
 			# put our physics in sync with our expected frame rate:
-			Engine.target_fps = 90
+			Engine.iterations_per_second= 90
 ```
 
 Finally you should add the `addons/vr-common/misc/VR_Common_Shader_Cache.tscn` subscene as a child of the `ARVRCamera` node:

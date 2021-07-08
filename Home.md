@@ -63,3 +63,6 @@ Controller based features:
 - [[Teleport|Teleport]]
 - [[Pickup and throw|PickupAndThrow]]
 - [[Pointer and UI|PointerAndUI]]
+
+Helper scenes:
+- [[Hands|Hands]]

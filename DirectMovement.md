@@ -17,14 +17,7 @@ We combat this in two ways:
 A 3rd option is planned for the near future, we will implement a vignette that will darken the players peripheral vision depending on the speed of movement.
 
 # Setup
-First, and this is recommended for many features, go to your project settings and name your physics layers.
-This helps you in knowing which layers should be used for what and prevents you from mixing things up and ending up with nasty problems:
-
-[[images/physics_layers.png]]
-
-**note** Currently the direct movement assumes all player physics objects are in layer 1 and everything else isn't in this layer. Other features allow you to configure this.
-
-The direct movement is implemented as a functions scene. These are scenes that can be added to the controller node that they should work with. 
+The direct movement is implemented as a function scene. These are scenes that can be added to the controller node that they should work with. 
 
 So if we want to implement the direct movement feature on the right hand controller we need to add the scene to the right hand:
 
@@ -42,8 +35,10 @@ The functionality works out of the box but can be further configured.
 | Enabled       | When ticked the movement function is enabled                    |
 | Camera        | This identifies the ARVRCamera with which to align our movement |
 | Player Radius | Sets the radius of the player collision shape that is used      |
-| Turn Delay    | Seconds between the player turning                              |
-| Turn Angle    | Turn angle we turn each turn step                               |
+| Smooth Rotation  | If disabled rotation is applied in steps, if enabled the player rotates smoothly (can cause motion sickness)  |
+| Smooth Turn Speed  | Maximum turn speed when `Smooth Rotation` is enabled       |
+| Step Turn Delay  | Seconds between the player turning when `Smooth Rotation` is disabled  |
+| Step Turn Angle    | Turn angle we turn each turn step when `Smooth Rotation` is disabled  |
 | Max Speed     | The maximum speed at which we can move, note that this is never reached depending on the drag factor |
 | Drag Factor   | Factor by which we slow down by simulating drag |
 | Move Type     | Defines whether left/right results in rotation or strafe        |

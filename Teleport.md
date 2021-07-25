@@ -8,24 +8,15 @@ Teleport is one solution to this problem and allows the player to point to a loc
 Many experience this as a more pleasant way of moving around larger 3D worlds but the player instantly moving to a new location can cause some game play issues. 
 
 # Setup
-First, and this is recommended for many features, go to your project settings and name your physics layers.
-This helps you in knowing which layers should be used for what and prevents you from mixing things up and ending up with nasty problems:
-
-[[images/physics_layers.png]]
-
-The teleporter is implemented as a functions scene. These are scenes that can be added to the controller node that they should work with. 
+The teleporter is implemented as a function scene. These are scenes that can be added to the controller node that they should work with. 
 
 So if we want to implement the teleport feature on the left hand controller we need to add the scene to the left hand:
 
 [[images/arvr_teleport.png]]
 
-**note** Ignore the warning, the node type is a kinematic body only to get access to the physics layer. This will be fixed soon.
+**note** Ignore the warning, the node type is a kinematic body only to get access to the physics layer.
 
-We must not forget to assign the correct collision layer and masks: 
-
-[[images/teleport_physics.png]]
-
-The teleporter will interact with the physics objects in your scene and will allow the player to teleport to any flat surface that provides enough space for the player to be.
+The teleporter will interact with the physics objects in your scene and will allow the player to teleport to any flat surface that provides enough space for the player to stand.
 
 # Configuration
 
@@ -39,4 +30,5 @@ The teleporter will interact with the physics objects in your scene and will all
 | Player Height | The height of the player, used for our collision shape          |
 | Player Radius | The radius of the player, used for our collisions shape         |
 | Strength      | Determines how far we can cast our teleporter                   |
+| Max Slope     | Maximum angle from flat our surface can be for us to teleport onto it  |
 | Camera        | Assign our ARVRCamera node                                      |

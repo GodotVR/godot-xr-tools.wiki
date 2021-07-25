@@ -3,7 +3,7 @@ Welcome to the Godot XR Tools wiki!
 # Introduction
 The Godot XR Tools library was created as a repository of classes to use when building an AR or VR game or experience using the Godot Game Engine.
 
-The Godot Game Engines AR/VR system exposes a number of key nodes that allow you to create a VR game that in theory runs on any device.
+The Godot Game Engines AR/VR system exposes a number of key nodes that allow you to create a XR game that in theory runs on any device.
 These nodes however do not implement any game logic leaving that up to the person implementing their game or experience.
 This library provides a number of example implementations that can either be used directly or used as inspiration to implement your own.
 
@@ -26,28 +26,27 @@ This library used to be called "Godot VR Common", we chose to rename it to make 
 # Setup
 There is no code needed to initialize the add on.
 
-Every Godot VR project expects the following node tree in order to work:
+Every Godot XR project expects the following node tree in order to work:
 
 [[images/arvr_setup.png]]
 
 We do assume here that we have controllers. If you are writing a 3DOF game or experience those are not needed.
 
-Many of the VR plugins will have scenes that configure this for you but often with platform specific logic embedded. If you're creating a headset agnostic game setting this up yourself is advised.
+Many of the XR plugins will have scenes that configure this for you but often with platform specific logic embedded. If you're creating a headset agnostic game setting this up yourself is advised.
 
-You will also need to add some code to initialise the VR plugin. See the instructions for each plugins but it will follow this form:
+You will also need to add some code to initialise the XR plugin. See the instructions for each plugins but it will follow this form:
 ```
 func _ready():
 	var interface = ARVRServer.find_interface("name of the plugin")
-	if interface:
-		if interface.initialize():
-			# turn the main viewport into an ARVR viewport:
-			get_viewport().arvr = true
+	if interface and interface.initialize():
+		# turn the main viewport into an ARVR viewport:
+		get_viewport().arvr = true
 
-			# turn off v-sync
-			OS.vsync_enabled = false
+		# turn off v-sync
+		OS.vsync_enabled = false
 
-			# put our physics in sync with our expected frame rate:
-			Engine.iterations_per_second= 90
+		# put our physics in sync with our expected frame rate:
+		Engine.iterations_per_second= 90
 ```
 
 Finally you should add the `addons/vr-common/misc/VR_Common_Shader_Cache.tscn` subscene as a child of the `ARVRCamera` node:
@@ -55,6 +54,13 @@ Finally you should add the `addons/vr-common/misc/VR_Common_Shader_Cache.tscn` s
 [[images/arvr_shader_cache.png]]
 
 This ensures the shaders that are used to render various parts of this toolkit are compiled when the game loads.
+
+# Physics layers
+Originally this plugin was created with the player related physics objects assigned to layer #1. This caused a lot of issues for people who started using the plugin as it required moving all other objects to be moved into separate layers.
+
+As of version 2.2 of the plugin all player physics objects are now placed in layer #20 and all the other default layer masks are setup such that other physics objects can remain in layer #1 and things should just work.
+
+The physics layer system can be used to make your game run more efficiently especially when the number of objects increases.
 
 # Features
 

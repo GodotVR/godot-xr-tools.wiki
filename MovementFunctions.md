@@ -18,7 +18,7 @@ This page describes the `PlayerBody` node in more detail, for documentation of t
 
 If the `PlayerBody` node doesn't exist yet in your scene, adding any of the movement functions will add it automatically. If you want to manually add it to your scene it needs to be added as a child of your `ARVROrigin` node and it is recommended to add it after your camera and controller nodes.
 
-[[image/arvr_player_body.png]]
+[[images/arvr_player_body.png]]
 
 Gravity is implemented in this logic so if you do not have a floor the player will keep falling.
 

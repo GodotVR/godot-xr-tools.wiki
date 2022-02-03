@@ -65,8 +65,13 @@ The physics layer system can be used to make your game run more efficiently espe
 # Features
 
 Controller based features:
-- [[Direct movement|DirectMovement]]
 - [[Teleport|Teleport]]
+- [[Movement functions|MovementFunctions]]
+  - [[Direct movement|DirectMovement]]
+  - [[Climb movement|ClimbMovement]]
+  - [[Glide movement|GlideMovement]]
+  - [[Jump movement|JumpMovement]]
+  - [[Wind movement|WindMovement]]
 - [[Pickup and throw|PickupAndThrow]]
 - [[Pointer and UI|PointerAndUI]]
 

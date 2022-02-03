@@ -14,7 +14,7 @@ The vignette is one such technique which works by blocking out the players perip
 
 Our vignette implementation has both an automatic mode, where we track the players movement through space and react as best we can, and a manual mode where you as a developer can control how much is being blacked out based on how you are controlling the players character.
 
-> Note on the automatic logic. When turned on, movement of the player will cause the vignette to close, the faster the movement, the more it closes. It then opens back up on an automatic fade out.
+> Note on the automatic logic. When turned on, movement of the player will cause the vignette to close, the faster the movement, the more it closes. It then opens back up on an automatic fade out. You can limit the logic to react to just rotation or just velocity by setting the other option to 0.
 
 # Setup
 
@@ -35,6 +35,6 @@ The default setup works well together with the movement implementations in xr to
 | Auto Inner Radius  | The smallest size of the inner radius when the user moves.  |
 | Auto Fade Out Factor  | Duration in seconds that the vignette fades back to fully open from fully closed.  |
 | Auto Fade Delay  | The delay in seconds before the vignette opens back up.      |
-| Auto Rotation Limit  | The limit of rotation in degrees per second that causes the vignette to close fully. Any rotation rate below this amount will progressively close the vignette.  |
-| Auto Velocity Limit  | The limit of velocity in meters per second that causes the vignette to close fully. Any velocity below this amount will progressively close the vignette.  |
+| Auto Rotation Limit  | The limit of rotation in degrees per second that causes the vignette to close fully. Any rotation rate below this amount will progressively close the vignette. Setting this to 0 turns this feature off.  |
+| Auto Velocity Limit  | The limit of velocity in meters per second that causes the vignette to close fully. Any velocity below this amount will progressively close the vignette. Setting this to 0 turns this feature off.  |
 

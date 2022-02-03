@@ -71,4 +71,5 @@ Controller based features:
 - [[Pointer and UI|PointerAndUI]]
 
 Helper scenes:
+- [[Vignette|Vignette]]
 - [[Hands|Hands]]

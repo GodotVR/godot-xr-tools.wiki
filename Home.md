@@ -1,5 +1,9 @@
 Welcome to the Godot XR Tools wiki!
 
+This WIKI is now deprecated and will soon be removed.
+
+You can find [the most current documentation for Godot XR Tools here](https://godotvr.github.io/godot-xr-tools/).
+
 # Introduction
 The Godot XR Tools library was created as a repository of classes to use when building an AR or VR game or experience using the Godot Game Engine.
 
